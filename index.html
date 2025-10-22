@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic-Tac-Toe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <h1>Tina game</h1>
+        </h1>
+        
+        <div id="mode-selection">
+            <p>Choose Game Mode:</p>
+            <button id="player-vs-player">Player vs Player</button>
+            <button id="player-vs-computer">Player vs Computer</button>
+        </div>
+
+        <div id="game-container" class="hidden">
+            <div id="status">
+                <span id="current-player-text">Player</span> <span id="current-player"></span>'s Turn
+            </div>
+
+            <div id="game-board" class="board">
+                <div data-index="0" class="cell"></div>
+                <div data-index="1" class="cell"></div>
+                <div data-index="2" class="cell"></div>
+                <div data-index="3" class="cell"></div>
+                <div data-index="4" class="cell"></div>
+                <div data-index="5" class="cell"></div>
+                <div data-index="6" class="cell"></div>
+                <div data-index="7" class="cell"></div>
+                <div data-index="8" class="cell"></div>
+            </div>
+
+            <button id="reset-button">Reset Game</button>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

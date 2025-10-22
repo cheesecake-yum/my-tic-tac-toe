@@ -1,0 +1,203 @@
+/* Basic Reset and Global Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* 🎨 NEW COLOR PALETTE: Pink, Light Cream, Olive Green */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #FBEBCF; /* Light Cream from palette */
+    color: #333; /* Dark text for contrast on light background */
+}
+
+/* 🔳 SQUARE CONTAINER STYLES */
+main {
+    text-align: center;
+    background: #ffffff; /* Pure white for the main box, to let the cream background show */
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1); /* Softer shadow */
+    max-width: 400px;
+    width: 90%;
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+h1 {
+    margin-bottom: 30px;
+    color: #F683A0; /* Pink from palette for the title */
+    font-size: 2.5em;
+    letter-spacing: 2px;
+    text-transform: uppercase; /* More stylish */
+}
+
+/* Hidden Class for Toggling Visibility */
+.hidden {
+    display: none !important;
+}
+
+/* --- Mode Selection Styles --- */
+#mode-selection {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+#mode-selection p {
+    font-size: 1.2em;
+    margin-bottom: 25px;
+    color: #555; /* Darker text for readability */
+}
+
+#mode-selection button {
+    padding: 12px 25px;
+    margin: 10px 0;
+    width: 80%;
+    font-size: 1.1em;
+    background-color: #F683A0; /* Pink button color */
+    color: white; /* White text on pink for contrast */
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+#mode-selection button:hover {
+    background-color: #e6738f; /* Slightly darker pink on hover */
+    transform: translateY(-2px);
+}
+
+#mode-selection button:active {
+    transform: translateY(0);
+}
+
+
+/* --- Status Display --- */
+#status {
+    font-size: 1.4em;
+    margin-bottom: 25px;
+    font-weight: bold;
+    color: #F683A0; /* Pink status text */
+}
+
+/* --- Game Board using CSS Grid --- */
+#game-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 80px);
+    grid-template-rows: repeat(3, 80px);
+    gap: 5px;
+    background-color: #E0D976; /* Olive Green as background for grid lines */
+    border: 3px solid #E0D976; /* Olive Green border */
+    width: 250px;
+    height: 250px;
+    margin: 0 auto 30px;
+    border-radius: 5px;
+}
+
+/* --- Cell Styling --- */
+.cell {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3em;
+    font-weight: bold;
+    cursor: pointer;
+    background-color: #FBEBCF; /* Light Cream for inner cell background */
+    border: none;
+    transition: background-color 0.1s, transform 0.1s;
+    border-radius: 3px;
+}
+
+/* Cell Hover Effect (only for empty cells) */
+.cell:hover:empty {
+    background-color: #f0e2b9; /* Slightly darker cream on hover */
+    transform: scale(1.05);
+}
+.cell:hover:not(:empty) {
+    transform: scale(1.01);
+}
+.cell:active {
+    transform: scale(0.95);
+}
+
+
+/* 🌸 Marker Colors 🌿 (Pink and Olive Green) */
+.cell.X {
+    color: #F683A0; /* Player X is Pink */
+}
+
+.cell.O {
+    color: #7a7329; /* Darker Olive Green for Player O/Computer for better contrast */
+}
+
+/* Win Highlight */
+.winning-cell {
+    background-color: #8ac926 !important; /* A vibrant lime green for winning cells */
+    color: white; /* Ensure text is visible */
+    transform: scale(1.1);
+    box-shadow: 0 0 15px rgba(138, 201, 38, 0.8); /* Matching glow */
+}
+
+/* --- Reset Button --- */
+#reset-button {
+    padding: 12px 25px;
+    font-size: 1.1em;
+    background-color: #E0D976; /* Olive Green for reset/return button */
+    color: #333; /* Dark text on olive green */
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    width: 80%;
+    font-weight: bold;
+}
+
+#reset-button:hover {
+    background-color: #d1cc68; /* Slightly darker olive green */
+    transform: translateY(-2px);
+}
+#reset-button:active {
+    transform: translateY(0);
+}
+
+/* Responsive Design for smaller screens */
+@media (max-width: 450px) {
+    main {
+        max-width: 95%;
+        padding: 20px;
+    }
+    .board {
+        grid-template-columns: repeat(3, 70px);
+        grid-template-rows: repeat(3, 70px);
+        width: 230px;
+        height: 230px;
+    }
+    .cell {
+        font-size: 2.5em;
+    }
+    h1 {
+        font-size: 2em;
+    }
+    #mode-selection button, #reset-button {
+        width: 90%;
+    }
+}
